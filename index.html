@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Menu 33 Món - Quán Xe</title>
+    <style>
+        :root { --primary: #4361ee; --success: #2ec4b6; --danger: #e71d36; --bg: #f8f9fa; }
+        body { font-family: -apple-system, sans-serif; background: var(--bg); margin: 0; padding: 10px; font-size: 14px; }
+        .header { text-align: center; padding: 10px; background: #fff; border-radius: 12px; margin-bottom: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .table-box { background: #fff; padding: 12px; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px; }
+        .table-box input { width: 50px; padding: 8px; border: 2px solid var(--primary); border-radius: 8px; text-align: center; font-weight: bold; }
+        .category-title { background: #333; color: white; padding: 4px 12px; border-radius: 5px; font-size: 11px; margin: 12px 0 6px 0; width: fit-content; text-transform: uppercase; }
+        .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+        .menu-item { background: white; padding: 10px; border-radius: 8px; border: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+        .menu-item:active { background: #eef2ff; transform: scale(0.98); }
+        .menu-item b { font-size: 12px; color: #333; flex: 1; }
+        .menu-item span { color: var(--primary); font-weight: bold; font-size: 11px; margin-left: 5px; }
+        .order-card { background: white; border-radius: 12px; padding: 15px; margin-top: 20px; border-top: 4px solid var(--success); box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .order-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #f1f1f1; }
+        .total-price { font-size: 18px; color: var(--danger); font-weight: bold; text-align: right; margin: 10px 0; }
+        .btn-pay { background: var(--success); color: white; border: none; width: 100%; padding: 12px; border-radius: 10px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="header"><h2 style="margin:0; font-size:18px;">QUẢN LÝ 33 MÓN</h2></div>
+<div class="table-box"><b>📍 BÀN:</b><input type="number" id="tableNo" value="1"></div>
+
+<div class="category-title">CAFE</div>
+<div class="menu-grid">
+    <div class="menu-item" onclick="add('Cafe Đen', 15000)"><b>Cafe Đen</b><span>15k</span></div>
+    <div class="menu-item" onclick="add('Cafe Sữa', 18000)"><b>Cafe Sữa</b><span>18k</span></div>
+    <div class="menu-item" onclick="add('Cafe Muối', 22000)"><b>Cafe Muối</b><span>22k</span></div>
+    <div class="menu-item" onclick="add('Bạc Xỉu', 20000)"><b>Bạc Xỉu</b><span>20k</span></div>
+    <div class="menu-item" onclick="add('Cafe Caramel', 22000)"><b>Cafe Caramel</b><span>22k</span></div>
+    <div class="menu-item" onclick="add('Cafe Đậu Phộng', 20000)"><b>Cafe Đ.Phộng</b><span>20k</span></div>
+</div>
+
+<div class="category-title">TRÀ & SỮA CHUA</div>
+<div class="menu-grid">
+    <div class="menu-item" onclick="add('Trà Tắc XM', 15000)"><b>Tắc Xí Muội</b><span>15k</span></div>
+    <div class="menu-item" onclick="add('Trà Đá Me', 15000)"><b>Trà Đá Me</b><span>15k</span></div>
+    <div class="menu-item" onclick="add('Trà Cam', 18000)"><b>Trà Cam</b><span>18k</span></div>
+    <div class="menu-item" onclick="add('Trà Cam XM', 18000)"><b>Cam Xí Muội</b><span>18k</span></div>
+    <div class="menu-item" onclick="add('Nước Ép Cam', 18000)"><b>Ép Cam</b><span>18k</span></div>
+    <div class="menu-item" onclick="add('Trà Đào', 20000)"><b>Trà Đào</b><span>20k</span></div>
+    <div class="menu-item" onclick="add('Trà Vải', 20000)"><b>Trà Vải</b><span>20k</span></div>
+    <div class="menu-item" onclick="add('Sữa Chua V.Quất', 25000)"><b>SC V.Quất</b><span>25k</span></div>
+    <div class="menu-item" onclick="add('Sữa Chua Dâu', 25000)"><b>SC Dâu</b><span>25k</span></div>
+    <div class="menu-item" onclick="add('Soda Sữa Chua', 25000)"><b>Soda SC</b><span>25k</span></div>
+</div>
+
+<div class="category-title">CACAO & MATCHA</div>
+<div class="menu-grid">
+    <div class="menu-item" onclick="add('Cacao Sữa', 18000)"><b>Cacao Sữa</b><span>18k</span></div>
+    <div class="menu-item" onclick="add('Cacao Late', 20000)"><b>Cacao Late</b><span>20k</span></div>
+    <div class="menu-item" onclick="add('Cacao Đậu Phộng', 20000)"><b>Cacao Đ.Phộng</b><span>20k</span></div>
+    <div class="menu-item" onclick="add('Matcha Sate', 20000)"><b>Matcha Sate</b><span>20k</span></div>
+    <div class="menu-item" onclick="add('Matcha Dâu', 25000)"><b>Matcha Dâu</b><span>25k</span></div>
+    <div class="menu-item" onclick="add('Matcha K.Môn', 25000)"><b>Matcha K.Môn</b><span>25k</span></div>
+    <div class="menu-item" onclick="add('Matcha V.Quất', 25000)"><b>Matcha V.Quất</b><span>25k</span></div>
+    <div class="menu-item" onclick="add('Matcha Cacao', 25000)"><b>Matcha Cacao</b><span>25k</span></div>
+</div>
+
+<div class="category-title">TRÀ SỮA</div>
+<div class="menu-grid">
+    <div class="menu-item" onclick="add('TS Truyền Thống', 25000)"><b>TS T.Thống</b><span>25k</span></div>
+    <div class="menu-item" onclick="add('TS Thái Đỏ', 25000)"><b>TS Thái Đỏ</b><span>25k</span></div>
+    <div class="menu-item" onclick="add('TS Thái Xanh', 25000)"><b>TS Thái Xanh</b><span>25k</span></div>
+    <div class="menu-item" onclick="add('TS Khoai Môn', 25000)"><b>TS K.Môn</b><span>25k</span></div>
+    <div class="menu-item" onclick="add('Sữa Tươi Đ.Đen', 25000)"><b>ST Đ.Đen</b><span>25k</span></div>
+</div>
+
+<div class="category-title">ĂN VẶT & NƯỚC NGỌT</div>
+<div class="menu-grid">
+    <div class="menu-item" onclick="add('Bánh Tráng Trộn', 20000)"><b>B.Tráng Trộn</b><span>20k</span></div>
+    <div class="menu-item" onclick="add('Bánh Tráng Cuộn', 20000)"><b>B.Tráng Cuộn</b><span>20k</span></div>
+    <div class="menu-item" onclick="add('Bánh Tráng Chấm', 20000)"><b>B.Tráng Chấm</b><span>20k</span></div>
+    <div class="menu-item" onclick="add('Pepsi/Sprite/Sting/Húc', 20000)"><b>Nước Ngọt</b><span>20k</span></div>
+</div>
+
+<div id="activeOrders"></div>
+
+<script>
+    let orders = JSON.parse(localStorage.getItem('quandata_33mon')) || {};
+    function add(n, p) {
+        const t = document.getElementById('tableNo').value; if(!t) return;
+        if(!orders[t]) orders[t] = [];
+        const i = orders[t].find(x => x.name === n);
+        if(i) i.qty++; else orders[t].push({name: n, price: p, qty: 1});
+        save();
+    }
+    function removeOne(t, idx) {
+        if(orders[t][idx].qty > 1) orders[t][idx].qty--;
+        else orders[t].splice(idx, 1);
+        if(orders[t].length === 0) delete orders[t];
+        save();
+    }
+    function pay(t) { if(confirm("Thanh toán bàn "+t+"?")) { delete orders[t]; save(); } }
+    function save() { localStorage.setItem('quandata_33mon', JSON.stringify(orders)); render(); }
+    function render() {
+        const box = document.getElementById('activeOrders'); box.innerHTML = '';
+        Object.keys(orders).sort((a,b)=>a-b).forEach(t => {
+            let total = 0; let rows = '';
+            orders[t].forEach((item, idx) => {
+                total += item.price * item.qty;
+                rows += `<div class="order-row"><span>${item.qty}x ${item.name}</span><span>${(item.price*item.qty).toLocaleString()}đ <button style="background:#fee;border:none;color:red;border-radius:4px;" onclick="removeOne('${t}',${idx})">-</button></span></div>`;
+            });
+            box.innerHTML += `<div class="order-card"><b>BÀN: ${t}</b>${rows}<div class="total-price">${total.toLocaleString()}đ</div><button class="btn-pay" onclick="pay('${t}')">XONG</button></div>`;
+        });
+    }
+    render();
+</script>
+</body>
+</html>
